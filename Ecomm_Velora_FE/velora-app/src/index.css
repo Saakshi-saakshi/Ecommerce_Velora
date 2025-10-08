@@ -1,0 +1,85 @@
+/* Import Google Fonts*/
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  list-style: none;
+  text-decoration: none;
+}
+
+/* Root Variables */
+:root {
+  --prim-color: #ff823a;
+  --black-color: #000;
+  --white-color: #fff;
+  --text-color: #181818;
+  --section-color: #edf1f0;
+
+  --bricolage-font: "Bricolage Grotesque", sans-serif;
+  --poppins-font: "Poppins", sans-serif;
+
+  --transition-regular: 0.3s ease;
+  --transition-slow: 0.65s ease;
+}
+
+/* Global Styles */
+body {
+  font-family: var(--poppins-font);
+  color: var(--text-color);
+  background-color: #fafafa;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Scrollbar (clean subtle style) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--prim-color);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e56b1e;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Smooth hover animation for all buttons */
+button {
+  transition: all var(--transition-regular);
+}
+
+/* Image smoothing (important for product cards) */
+img {
+  image-rendering: auto;
+  -webkit-user-drag: none;
+}
+
+/* Toastify override (optional – matches theme) */
+.Toastify__toast {
+  font-family: var(--poppins-font);
+}
+.Toastify__toast--success {
+  background-color: var(--prim-color);
+  color: var(--white-color);
+}
+.Toastify__toast--error {
+  background-color: #ff4b4b;
+  color: var(--white-color);
+}
+.Toastify__toast--info {
+  background-color: #3b82f6;
+  color: var(--white-color);
+}
