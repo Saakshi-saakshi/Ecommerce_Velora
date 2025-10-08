@@ -1,164 +1,3 @@
-// //soft del 
-// import { useEffect, useState } from "react";
-// import { useParams, useNavigate } from "react-router-dom";
-// import api from "../../api/axiosInstance";
-// import { toast } from "react-toastify";
-// import { useCart } from "../../context/CartContext";
-
-// function ProductDetail() {
-//   const { id } = useParams();
-//   const navigate = useNavigate();
-//   const { refreshCartCount } = useCart(); // ✅ instantly update cart count
-//   const [product, setProduct] = useState(null);
-//   const [quantity, setQuantity] = useState(1);
-//   const [loading, setLoading] = useState(false);
-//   const [added, setAdded] = useState(false);
-//   const [notFound, setNotFound] = useState(false); // ✅ NEW state for deleted/unavailable products
-
-//   useEffect(() => {
-//     api
-//       .get(`/Product/${id}`)
-//       .then((res) => setProduct(res.data))
-//       .catch((err) => {
-//         console.error("Error fetching product:", err);
-//         if (err.response?.status === 404) {
-//           setNotFound(true); // ✅ mark product as deleted/unavailable
-//         }
-//       });
-//   }, [id]);
-
-//   const handleAddToCart = async () => {
-//     if (!product || product.isOutOfStock) return;
-
-//     try {
-//       setLoading(true);
-//       await api.post("/Cart/add", {
-//         productId: product.productId,
-//         quantity,
-//       });
-//       toast.success("Product added to cart!");
-//       await refreshCartCount(); // ✅ ensures header updates instantly
-//       window.dispatchEvent(new Event("cartUpdated")); // 🔥 force Header refresh instantly
-//       setAdded(true);
-//     } catch (err) {
-//       const message =
-//         err.response?.data?.message || "Failed to add to cart. Please login.";
-//       toast.error(message);
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   const handleBuyNow = async () => {
-//     if (product.isOutOfStock) {
-//       toast.warning("This product is out of stock.");
-//       return;
-//     }
-//     await refreshCartCount(); // ✅ ensures checkout has latest data
-//     window.dispatchEvent(new Event("cartUpdated")); // 🔥 sync cart before navigating
-//     toast.info("Redirecting to checkout...");
-//     navigate("/checkout");
-//   };
-
-//   const increaseQuantity = () => {
-//     if (quantity < product.stock) setQuantity((prev) => prev + 1);
-//     else toast.warning(`Only ${product.stock} items available in stock.`);
-//   };
-
-//   const decreaseQuantity = () =>
-//     setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
-
-//   // ✅ NEW: Handle deleted/inactive product case
-//   if (notFound) {
-//     return (
-//       <div className="flex justify-center items-center min-h-screen">
-//         <p className="text-gray-500 text-lg">
-//           This product is no longer available.
-//         </p>
-//       </div>
-//     );
-//   }
-
-//   if (!product)
-//     return (
-//       <div className="flex justify-center items-center min-h-screen">
-//         <p className="text-gray-500 text-lg">Loading...</p>
-//       </div>
-//     );
-
-//   return (
-//     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-12">
-//       <div className="flex flex-col lg:flex-row gap-10 bg-white p-6 rounded-2xl shadow-md">
-//         {/* Product Image */}
-//         <div className="flex-1 flex items-center justify-center bg-gray-50 rounded-2xl overflow-hidden relative">
-//           {product.isOutOfStock && (
-//             <span className="absolute top-4 left-4 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">
-//               Out of Stock
-//             </span>
-//           )}
-//           {product.imageUrl ? (
-//             <img
-//               src={product.imageUrl}
-//               alt={product.name}
-//               className="w-full max-w-md h-96 object-contain"
-//             />
-//           ) : (
-//             <div className="text-gray-500 text-sm">No Image Available</div>
-//           )}
-//         </div>
-
-//         {/* Product Details */}
-//         <div className="flex-1 space-y-4">
-//           <h1 className="text-3xl font-bold">{product.name}</h1>
-//           <p className="text-[#ff823a] text-2xl font-semibold">₹{product.price}</p>
-//           <p className="text-gray-600">{product.description}</p>
-
-//           {/* Quantity Selector */}
-//           {!product.isOutOfStock && (
-//             <div className="flex items-center space-x-4 mt-6">
-//               <span className="text-gray-600 font-medium">Quantity:</span>
-//               <div className="flex items-center border rounded-lg">
-//                 <button onClick={decreaseQuantity} className="px-3 py-1 text-lg font-bold hover:bg-gray-200">
-//                   -
-//                 </button>
-//                 <span className="px-4 py-1">{quantity}</span>
-//                 <button onClick={increaseQuantity} className="px-3 py-1 text-lg font-bold hover:bg-gray-200">
-//                   +
-//                 </button>
-//               </div>
-//             </div>
-//           )}
-
-//           {/* Buttons */}
-//           <div className="flex flex-col sm:flex-row gap-4 mt-6">
-//             <button
-//               onClick={handleAddToCart}
-//               disabled={loading || product.isOutOfStock}
-//               className={`flex-1 py-3 rounded-lg text-white font-medium transition ${
-//                 added
-//                   ? "bg-[#ff823a] hover:bg-orange-600"
-//                   : "bg-black hover:bg-[#ff823a]"
-//               } disabled:opacity-50`}
-//             >
-//               {loading ? "Adding..." : added ? "Added to Cart" : "Add to Cart"}
-//             </button>
-
-//             <button
-//               onClick={handleBuyNow}
-//               disabled={product.isOutOfStock}
-//               className="flex-1 py-3 rounded-lg border border-[#ff823a] text-[#ff823a] hover:bg-[#ff823a] hover:text-white transition disabled:opacity-50"
-//             >
-//               Buy Now
-//             </button>
-//           </div>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default ProductDetail;
-
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../../api/axiosInstance";
@@ -184,14 +23,14 @@ function ProductDetail() {
   const [added, setAdded] = useState(false);
   const [notFound, setNotFound] = useState(false);
 
-  // ✅ Review states
+  //  Review states
   const [reviews, setReviews] = useState([]);
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
   const [editingReview, setEditingReview] = useState(null);
   const [reviewLoading, setReviewLoading] = useState(false);
 
-  // ✅ Scroll to reviews if navigated via #reviews
+  //  Scroll to reviews if navigated via #reviews
   useEffect(() => {
     if (window.location.hash === "#reviews") {
       setTimeout(() => {
@@ -200,7 +39,7 @@ function ProductDetail() {
     }
   }, []);
 
-  // ✅ Fetch product
+  //  Fetch product
   useEffect(() => {
     api
       .get(`/Product/${id}`)
@@ -213,7 +52,7 @@ function ProductDetail() {
       });
   }, [id]);
 
-  // ✅ Fetch reviews
+  //  Fetch reviews
   useEffect(() => {
     if (id) {
       getReviewsByProduct(id)
@@ -262,7 +101,7 @@ function ProductDetail() {
   const decreaseQuantity = () =>
     setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
 
-  // ✅ Add or Update Review
+  //  Add or Update Review
   const handleSubmitReview = async () => {
     if (!rating) {
       toast.warning("Please select a star rating.");
@@ -302,7 +141,7 @@ function ProductDetail() {
     }
   };
 
-  // ✅ Delete Review
+  //  Delete Review
   const handleDeleteReview = async (reviewId, reviewUserId) => {
     if (reviewUserId !== userProfile?.id) {
       toast.warning("You can only delete your own review.");
@@ -319,7 +158,7 @@ function ProductDetail() {
     }
   };
 
-  // ✅ Edit Review
+  //  Edit Review
   const handleEditReview = (rev) => {
     if (rev.userId !== userProfile?.id) {
       toast.warning("You can only edit your own review.");
@@ -330,7 +169,7 @@ function ProductDetail() {
     setComment(rev.comment);
   };
 
-  // ✅ Render Stars
+  //  Render Stars
   const renderStars = (selected = 0, interactive = false, onSelect) => (
     <div className="flex space-x-1">
       {[1, 2, 3, 4, 5].map((star) => (

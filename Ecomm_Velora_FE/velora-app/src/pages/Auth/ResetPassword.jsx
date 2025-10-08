@@ -25,7 +25,7 @@ function ResetPassword() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      // ✅ Fixed PascalCase keys
+      //  Fixed PascalCase keys
       await api.post("/Auth/reset-password", {
         Email: form.email,
         Token: form.token,
@@ -61,7 +61,7 @@ function ResetPassword() {
             />
           </div>
 
-          {/* ✅ Token (hidden but still functional) */}
+          {/*  Token (hidden but still functional) */}
           <input
             type="hidden"
             name="token"

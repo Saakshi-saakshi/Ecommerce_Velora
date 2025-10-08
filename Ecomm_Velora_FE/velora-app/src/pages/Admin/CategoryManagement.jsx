@@ -11,7 +11,7 @@ function CategoryManagement() {
   const [editingCategory, setEditingCategory] = useState(null);
   const [editName, setEditName] = useState("");
 
-  // ✅ Fetch all categories
+  //  Fetch all categories
   const fetchCategories = async () => {
     try {
       setLoading(true);
@@ -29,7 +29,7 @@ function CategoryManagement() {
     fetchCategories();
   }, []);
 
-  // ✅ Add category
+  //  Add category
   const handleAddCategory = async (e) => {
     e.preventDefault();
     if (!newCategory.trim()) return toast.warning("Enter a category name");
@@ -44,7 +44,7 @@ function CategoryManagement() {
     }
   };
 
-  // ✅ Edit category
+  //  Edit category
   const handleEditCategory = async (e) => {
     e.preventDefault();
     if (!editName.trim()) return toast.warning("Enter a category name");
@@ -60,7 +60,7 @@ function CategoryManagement() {
     }
   };
 
-  // ✅ Delete category
+  //  Delete category
   const handleDeleteCategory = async (id) => {
     if (!window.confirm("Are you sure you want to delete this category?")) return;
     try {

@@ -3,6 +3,7 @@ using E_Commerce.DTOs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -124,8 +125,8 @@ namespace E_Commerce.Controllers
             return Ok(new
             {
                 username = user.UserName,
-                fullName = user.FullName,  // ✅ include full name
-                id = user.Id,              // ✅ include id for frontend match
+                fullName = user.FullName,  // include full name
+                id = user.Id,              // include id for frontend match
                 token = new JwtSecurityTokenHandler().WriteToken(token),
                 expiration = token.ValidTo,
                 roles = userRoles
@@ -244,9 +245,9 @@ namespace E_Commerce.Controllers
                     return NotFound(new { Message = "User not found" });
                 }
 
-                var roles = await _userManager.GetRolesAsync(user); // ✅ fetch roles
+                var roles = await _userManager.GetRolesAsync(user); // fetch roles
 
-                // ✅ Use our new DTO so frontend also gets user.Id
+                // Use our new DTO so frontend also gets user.Id
                 var profile = new UserProfileDto
                 {
                     Id = user.Id,
@@ -264,6 +265,52 @@ namespace E_Commerce.Controllers
                 return StatusCode(500, new { Message = "Error fetching profile", Details = ex.Message });
             }
         }
+        // GET: api/auth/users/search?name=John
+        [HttpGet("users/search")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> SearchUsersByName([FromQuery] string name)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(name))
+                    return BadRequest(new { message = "Name parameter is required" });
+
+                var allUsers = _userManager.Users.ToList();
+
+                // Filter by FullName
+                var users = allUsers
+                    .Where(u => !string.IsNullOrEmpty(u.FullName) && u.FullName.Contains(name, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+
+                if (!users.Any())
+                    return NotFound(new { message = "No users found with that name" });
+
+                var userList = new List<object>();
+
+                foreach (var user in users)
+                {
+                    var roles = await _userManager.GetRolesAsync(user);
+
+                    userList.Add(new
+                    {
+                        Id = user.Id,
+                        FullName = user.FullName,
+                        Email = user.Email,
+                        UserName = user.UserName,
+                        Roles = roles.ToList(),
+                        Address = user.Address,
+                        SellerName = roles.Contains("Seller") ? user.SellerName : null
+                    });
+                }
+
+                return Ok(userList);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Error searching users", error = ex.Message });
+            }
+        }
+
 
 
         // ---------- Admin: Get User By Id ----------
@@ -287,6 +334,66 @@ namespace E_Commerce.Controllers
                 user.Address
             });
         }
+
+        // GET: api/auth/all-users
+        [HttpGet("all-users")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> GetAllUsers()
+        {
+            try
+            {
+                var users = _userManager.Users.ToList(); // Get all users
+
+                var userList = new List<object>();
+
+                foreach (var user in users)
+                {
+                    var roles = await _userManager.GetRolesAsync(user);
+
+                    userList.Add(new
+                    {
+                        Id = user.Id,
+                        FullName = user.FullName,
+                        Email = user.Email,
+                        UserName = user.UserName,
+                        Roles = roles.ToList(),
+                        Address = user.Address,
+                        SellerName = roles.Contains("Seller") ? user.SellerName : null
+                    });
+                }
+
+                return Ok(userList);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Error fetching users", error = ex.Message });
+            }
+        }
+
+        // GET: api/auth/roles
+        [HttpGet("roles")]
+        [Authorize(Roles = "Admin")] // Only Admin can access
+        public async Task<IActionResult> GetAllRoles()
+        {
+            try
+            {
+                var roles = await _roleManager.Roles
+                    .Select(r => r.Name)
+                    .ToListAsync();
+
+                if (roles == null || !roles.Any())
+                    return NotFound(new { Message = "No roles found" });
+
+                return Ok(roles);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching roles");
+                return StatusCode(500, new { Message = "Error fetching roles", Details = ex.Message });
+            }
+        }
+
+
 
         // ---------- Admin: Get User By Email ----------
         [HttpGet("user/by-email/{email}")]

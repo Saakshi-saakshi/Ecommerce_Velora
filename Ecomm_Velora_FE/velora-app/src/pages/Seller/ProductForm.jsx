@@ -19,7 +19,7 @@ function ProductForm() {
   const [loading, setLoading] = useState(false);
   const isEditMode = Boolean(id);
 
-  // ✅ Fetch categories
+  //  Fetch categories
   useEffect(() => {
     api
       .get("/Category")
@@ -27,7 +27,7 @@ function ProductForm() {
       .catch(() => toast.error("Failed to load categories"));
   }, []);
 
-  // ✅ Load existing product for edit mode
+  //  Load existing product for edit mode
   useEffect(() => {
     if (isEditMode) {
       api
@@ -47,13 +47,13 @@ function ProductForm() {
     }
   }, [id, isEditMode]);
 
-  // ✅ Handle input change
+  //  Handle input change
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  // ✅ Handle image change
+  //  Handle image change
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     setImage(file);
@@ -62,7 +62,7 @@ function ProductForm() {
     }
   };
 
-  // ✅ Submit form (Add or Update)
+  //  Submit form (Add or Update)
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -74,9 +74,9 @@ function ProductForm() {
         formData.append("Description", form.description);
         formData.append("Price", form.price);
         formData.append("Stock", form.stock);
-        // ✅ Optional: Include CategoryId if backend ignores, no problem
+        //  Optional: Include CategoryId if backend ignores, no problem
         formData.append("CategoryId", form.categoryId || 0);
-        // ✅ Append file only if user selected one
+        //  Append file only if user selected one
         if (image) formData.append("file", image);
         else {
           // send an empty Blob to satisfy backend if file check is strict
@@ -117,7 +117,7 @@ function ProductForm() {
     }
   };
 
-  // ✅ Delete product
+  //  Delete product
   const handleDelete = async () => {
     if (!window.confirm("Are you sure you want to delete this product?")) return;
 

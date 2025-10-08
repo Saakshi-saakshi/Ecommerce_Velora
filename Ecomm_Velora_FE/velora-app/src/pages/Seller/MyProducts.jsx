@@ -13,7 +13,7 @@ function MyProducts() {
       try {
         const res = await api.get("/Product/seller");
 
-        // ✅ FIX: Default all products to active if isActive is missing
+        //  FIX: Default all products to active if isActive is missing
         setProducts(
           (res.data || []).map((p) => ({
             ...p,
@@ -30,7 +30,7 @@ function MyProducts() {
     fetchMyProducts();
   }, []);
 
-  // ✅ Delete product (Soft delete)
+  //  Delete product (Soft delete)
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this product?")) return;
     try {
@@ -46,7 +46,7 @@ function MyProducts() {
     }
   };
 
-  // ✅ Restore product
+  //  Restore product
   const handleRestore = async (id) => {
     try {
       await api.put(`/Product/restore/${id}`);

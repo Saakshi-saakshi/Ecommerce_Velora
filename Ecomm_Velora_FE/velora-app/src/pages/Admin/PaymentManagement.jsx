@@ -4,16 +4,6 @@ import api from "../../api/axiosInstance";
 import { toast } from "react-toastify";
 import { Eye, RefreshCw, Filter, X } from "lucide-react";
 
-/**
- * Admin Payment Management
- * - Shows all payments (GET /api/payment/all)
- * - Filters by customer name (/by-customer-name/{name})
- *   and/or seller name (/by-seller-name/{name})
- * - Status filter (Pending / Paid)
- * - Sticky collapsible right filter panel
- * - Combined filters if both names are given
- * - Modal for viewing payment details
- */
 
 export default function PaymentManagement() {
   const [payments, setPayments] = useState([]);

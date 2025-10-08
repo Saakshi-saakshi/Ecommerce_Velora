@@ -1,0 +1,94 @@
+﻿C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Authentication\ApplicationDbContext.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Authentication\ApplicationUser.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Authentication\LoginModel.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Authentication\RegisterModel.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Authentication\Response.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Authentication\UserRoles.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Controllers\AuthController.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Controllers\CartController.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Controllers\CategoryController.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Controllers\OrderController.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Controllers\PaymentController.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Controllers\ProductController.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Controllers\ReviewController.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Controllers\WeatherForecastController.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\DTOs\CartDto.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\DTOs\CategoryDto.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\DTOs\ForgotPasswordDto.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\DTOs\OrderDto.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\DTOs\PaymentDto.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\DTOs\PlaceOrderDto.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\DTOs\ProductCreateDto.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\DTOs\ProductReadDto.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\DTOs\ProductUpdateDto.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\DTOs\ResetPasswordDto.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\DTOs\ReviewDto.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\DTOs\UpdateUserDTO.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\DTOs\UserProfileDto.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Migrations\20251002072856_Softdelete.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Migrations\20251002072856_Softdelete.Designer.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Migrations\ApplicationDbContextModelSnapshot.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Models\CartItem.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Models\Category.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Models\Order.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Models\OrderItem.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Models\Payment.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Models\Product.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Models\Review.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Models\ShoppingCart.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Program.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Repositories\CartRepository.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Repositories\CategoryRepository.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Repositories\Interfaces\ICartRepository.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Repositories\Interfaces\ICategoryRepository.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Repositories\Interfaces\IOrderRepository.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Repositories\Interfaces\IPaymentRepository.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Repositories\Interfaces\IProductRepositories.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Repositories\Interfaces\IReviewRepository.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Repositories\OrderRepository.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Repositories\PaymentRepository.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Repositories\ProductRepository.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Repositories\ReviewRepository.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\WeatherForecast.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\obj\Debug\net8.0\E_Commerce.GlobalUsings.g.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\obj\Debug\net8.0\.NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\obj\Debug\net8.0\E_Commerce.AssemblyInfo.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\obj\Debug\net8.0\E_Commerce.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\10f7b469-3db7-45ef-aacb-2359932fe2da_Jeans.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\13d5bf62-c850-4de7-ae82-8c082272c2ab_Kids Footwear.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\15f71209-af96-4430-bad3-62c3071dfd2f_Face mask.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\1b87faf6-5b53-4e80-8b1e-f051dc2f1a09_Office Chair.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\2058f4f9-a717-4d76-ab97-5957a354a574_Smartwatch.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\243bbd79-892a-49fe-9a0c-563cb4924550_Alexa.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\2869b266-4636-4fd0-a8e4-08bd1f220d62_Alexa.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\323ccbdb-9867-4e45-b58d-3b8a0856dc6f_Heels.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\380c3a3a-292f-4b46-8c87-52a109a49e16_Samsung phone.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\3e1a12ed-0df4-449a-ac86-7a54cba85a52_Liquid Lipstick.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\45114fbf-06b1-4376-adec-516ca7dfb38f_T-shirt.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\468ef446-133a-45f2-9a4f-8b2f4e8ef3ec_Eyeliner.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\62f093eb-208f-4603-997e-59c6d307b7ce_Men shoe.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\63b2eb7c-e13c-493b-bdfc-85fb0cf4f8a5_Liquid Lipstick.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\690c70bf-4608-4f41-b176-4979bbbcb6c4_Decor.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\73b4640a-5dc6-45ba-860e-ff6af323141a_Face mask.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\7465bc5b-5999-4722-9cb1-433ff21723b1_T-shirt.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\7afcdce7-6f55-4907-b615-e2abf565806a_Accessories.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\842aac12-eacd-4668-a52d-cd8648c63244_Jeans.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\879faf5d-9278-46b9-a725-a30450acff85_Heels.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\8fe62f3f-e8cb-4288-a416-5b662f35f787_Eyeliner.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\9b446a86-1e3a-43ad-bd9c-b26ae37c0ad7_Accessories.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\9c08d202-5c82-4682-b4e2-29560b35f4e9_Smartwatch.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\9de0e79d-6c1b-4dec-9467-e8b6ae089ab3_Men shoe.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\a565dbd8-4ef7-41ef-a6b8-ca5edb65cecb_Decor.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\c7de67b6-23a0-4a10-9eb3-b2ffcaf2c9dc_Table Set.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\d9cc46e2-8e39-4f0e-8d5e-532d6087df5a_Skincare Kit.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\ddc9916a-6760-477c-8b82-5d0ca378a031_Skincare Kit.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\e73562a4-20df-410c-a29f-bdd71f8c6de6_Office Chair.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\e793d305-090d-41be-a76e-5b35655c9974_Samsung phone.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\f5a3227e-9f7e-47af-945f-759f5cacd6f5_Table Set.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\wwwroot\images\fd06e588-48c7-465a-9207-58d911986296_Kids Footwear.jpg
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\appsettings.Development.json
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\appsettings.json
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\.gitattributes
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\.gitignore
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\E_Commerce.http
+C:\Users\HP\source\repos\Ecommerce_Velora\E_Commerce\Properties\launchSettings.json

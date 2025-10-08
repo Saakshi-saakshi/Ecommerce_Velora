@@ -9,7 +9,7 @@ function Dashboard() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // ✅ Fetch seller data
+  //  Fetch seller data
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -37,7 +37,7 @@ function Dashboard() {
     );
   }
 
-  // ✅ Calculate total revenue only from PAID orders
+  //  Calculate total revenue only from PAID orders
   const totalRevenue = orders
     .filter((order) => order.status?.toLowerCase() === "paid")
     .reduce((sum, order) => sum + (order.totalAmount || 0), 0);
@@ -71,7 +71,7 @@ function Dashboard() {
       {/* ===== ACTION BUTTONS ===== */}
       <div className="flex flex-wrap gap-6 justify-center mb-14">
         <button
-          onClick={() => navigate("/seller/my-products")} // ✅ fixed redirection
+          onClick={() => navigate("/seller/my-products")} //  fixed redirection
           className="px-6 py-3 rounded-lg font-semibold bg-black text-white hover:text-black hover:bg-gradient-to-r hover:from-violet-500 hover:to-pink-500 transition-all shadow-[0_0_15px_rgba(255,0,255,0.3)] hover:shadow-[0_0_25px_rgba(255,0,255,0.6)]"
         >
           + Add New Product

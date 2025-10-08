@@ -648,7 +648,7 @@ export default function OrderManagement() {
                       {o.customerName || "Unknown"}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
-                      {/* ✅ new seller field support */}
+                      {/*  new seller field support */}
                       {o.items && o.items[0]?.sellerName
                         ? o.items[0].sellerName
                         : "—"}
