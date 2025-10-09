@@ -15,6 +15,21 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // ✅ Custom frontend validation before hitting API
+    if (!email.trim()) {
+      toast.error("Email is required!");
+      return;
+    }
+    if (!/\S+@\S+\.\S+/.test(email)) {
+      toast.error("Please enter a valid email address!");
+      return;
+    }
+    if (!password.trim()) {
+      toast.error("Password is required!");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -22,7 +37,11 @@ function Login() {
       const result = await login(email, password);
 
       if (result.success) {
-        toast.success(`Welcome back, ${localStorage.getItem("fullName") || localStorage.getItem("username")}!`);
+        toast.success(
+          `Welcome back, ${
+            localStorage.getItem("fullName") || localStorage.getItem("username")
+          }!`
+        );
 
         //  Redirect based on role
         const roles = JSON.parse(localStorage.getItem("roles") || "[]");
@@ -58,7 +77,6 @@ function Login() {
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              required
               className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#ff823a] outline-none"
             />
           </div>
@@ -72,7 +90,6 @@ function Login() {
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                required
                 className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#ff823a] outline-none"
               />
               <span
@@ -80,7 +97,6 @@ function Login() {
                 onClick={() => setShowPassword(!showPassword)}
               >
                 {showPassword ? <FaEye /> : <FaEyeSlash />}
-
               </span>
             </div>
           </div>

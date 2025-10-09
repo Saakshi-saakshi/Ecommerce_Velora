@@ -27,15 +27,53 @@ function Register() {
     return regex.test(password);
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  // ✅ Added frontend validation
+  const validateForm = () => {
+    if (!form.fullName.trim()) {
+      toast.error("Full Name is required!");
+      return false;
+    }
+
+    if (!form.email.trim()) {
+      toast.error("Email is required!");
+      return false;
+    }
+
+    if (!/\S+@\S+\.\S+/.test(form.email)) {
+      toast.error("Please enter a valid email address!");
+      return false;
+    }
+
+    if (!form.password.trim()) {
+      toast.error("Password is required!");
+      return false;
+    }
 
     if (!validatePassword(form.password)) {
       toast.error(
         "Password must be at least 6 characters, include 1 uppercase, 1 number, and 1 symbol."
       );
-      return;
+      return false;
     }
+
+    if (form.role === "Seller" && !form.sellerName.trim()) {
+      toast.error("Seller Name is required for Seller role!");
+      return false;
+    }
+
+    if (!form.address.trim()) {
+      toast.error("Address is required!");
+      return false;
+    }
+
+    return true;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    // ✅ Run validation before hitting API
+    if (!validateForm()) return;
 
     setLoading(true);
     try {
@@ -72,7 +110,6 @@ function Register() {
               placeholder="Enter your full name"
               value={form.fullName}
               onChange={handleChange}
-              required
               className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#ff823a] outline-none"
             />
           </div>
@@ -86,7 +123,6 @@ function Register() {
               placeholder="Enter your email"
               value={form.email}
               onChange={handleChange}
-              required
               className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#ff823a] outline-none"
             />
           </div>
@@ -101,7 +137,6 @@ function Register() {
                 placeholder="Enter password"
                 value={form.password}
                 onChange={handleChange}
-                required
                 className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#ff823a] outline-none"
               />
               <span
