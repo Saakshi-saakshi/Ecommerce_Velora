@@ -3,13 +3,12 @@ import { useNavigate } from "react-router-dom";
 import api from "../api/axiosInstance";
 import { toast } from "react-toastify";
 import ProductCard from "../components/product/ProductCard";
-
-//  New imports
 import Features from "../components/common/Features";
 import Footer from "../components/common/Footer";
 
 function Home() {
   const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true); //  new loading state
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -19,10 +18,17 @@ function Home() {
         setProducts(res.data);
       } catch (err) {
         toast.error("Failed to load products");
+      } finally {
+        setLoading(false); //  stop loading after fetch
       }
     }
     fetchProducts();
   }, []);
+
+  //  Simple skeleton UI component
+  const SkeletonCard = () => (
+    <div className="animate-pulse bg-gray-200 rounded-lg h-64 w-full"></div>
+  );
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -41,7 +47,15 @@ function Home() {
         {/* Product grid */}
         <section className="mt-12">
           <h2 className="text-2xl font-bold mb-6">Featured Products</h2>
-          {products.length === 0 ? (
+
+          {loading ? (
+            //  Skeleton loading grid
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <SkeletonCard key={i} />
+              ))}
+            </div>
+          ) : products.length === 0 ? (
             <p className="text-gray-500">No products available.</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -58,10 +72,10 @@ function Home() {
         </section>
       </main>
 
-      {/*  Features Section (above footer) */}
+      {/* Features Section (above footer) */}
       <Features />
 
-      {/*  Footer */}
+      {/* Footer */}
       <Footer />
     </div>
   );
