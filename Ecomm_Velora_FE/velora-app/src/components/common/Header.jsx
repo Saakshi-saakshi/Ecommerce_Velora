@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useCartContext } from "../../context/CartContext";
 import api from "../../api/axiosInstance";
+import logo from "../../assets/logo.jpeg";
 
 function Header() {
   const navigate = useNavigate();
@@ -88,10 +89,17 @@ function Header() {
     <header className="fixed top-0 left-0 right-0 bg-white shadow-md z-50 transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-16 flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="flex items-center text-2xl font-extrabold">
-            <span className="text-black">Vel</span>
-            <span className="text-[#ff823a]">ora</span>
+          {/*  Logo and Title */}
+          <Link to="/" className="flex items-center space-x-2">
+            <img
+              src={logo}
+              alt="Velora Logo"
+              className="w-10 h-10 object-contain rounded-full"
+            />
+            <span className="text-2xl font-extrabold">
+              <span className="text-black">Vel</span>
+              <span className="text-[#ff823a]">ora</span>
+            </span>
           </Link>
 
           {/* Right Section (Mobile) */}
